@@ -1,0 +1,37 @@
+<div class="search">
+  <app-search (inputValue)="searchData($event)"></app-search>
+  <p>{{this.msg}}</p>
+</div>
+<main>
+    <ul class="list-group list-group-horizontal">
+        <li *ngFor="let category of categories index as i" 
+            class="list-group-item transition-1" 
+            [ngClass]="{'onclick': activeIndex === i}" 
+            (click)="setActive(i); getFilteredProducts(category.id)">{{category.name}}</li>
+    </ul>
+</main>
+<div class="d-flex justify-content-center mt-2">
+    <button (click)="setProducts()">All Products</button>
+</div>
+<section *ngIf="products">
+    <!--DAMATEBULI FUNKCIONALI -->
+    <div class="filter-section">
+      <app-filter-section (finalData)="onFinalData($event)"></app-filter-section>
+    </div>
+    <div class="parent" [style.display]="products.length == 0 ? 'none' : 'flex'">
+      <div *ngFor="let product of products" class="card" style="width: 18rem;" >
+          <img [src]="product.image" class="card-img-top" alt="...">
+          <div class="card-body">
+            <h5 class="card-title">{{product.name}}</h5>
+            <p class="card-text">{{'$' + product.price}}</p>
+            <p class="card-text" style="color: red;">{{'Spicieness Level: ' + product.spiciness}}</p>
+            <p style="color:burlywood;">Nuts: <span *ngIf="product.nuts">yes</span><span *ngIf="!product.nuts">No</span></p>
+            <p style="color: greenyellow;">Vegetarian: <span *ngIf="product.vegeterian">yes</span><span *ngIf="!product.vegeterian">No</span></p>
+            <a class="btn btn-danger" (click)="addToCart(product)">Add To Cart</a>
+          </div>
+      </div>
+    </div>
+    <div *ngIf="products.length == 0" class="notFound">
+        <p>No Products Found.</p>
+    </div>
+</section>

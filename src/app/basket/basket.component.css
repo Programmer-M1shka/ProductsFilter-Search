@@ -1,0 +1,17 @@
+table {
+    width: 1000px;
+    margin: 0 auto;
+}
+
+td {
+    height: 100px;
+    padding-top: 25px;
+}
+
+h1 {
+    text-align: center;
+}
+
+.bi-trash3:hover{
+    color: red;
+}
